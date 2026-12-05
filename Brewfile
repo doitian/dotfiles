@@ -4,6 +4,8 @@ brew "bat"
 brew "btop"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
+# Fuzzy matcher that uses std{in,out} and a native GUI
+brew "choose-gui"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # Reimplementation of ctags(1)
@@ -28,6 +30,8 @@ brew "gnu-sed"
 brew "gnupg"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
+# Send macOS User Notifications from the command-line
+brew "terminal-notifier"
 # Slightly more awesome Standard Unix Password Manager for Teams
 brew "gopass"
 # GNU grep, egrep and fgrep
@@ -48,6 +52,8 @@ brew "neovim"
 brew "node"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
+# Rsync for cloud storage
+brew "rclone"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Readline wrapper: adds readline support to tools that lack it
@@ -72,8 +78,6 @@ brew "uv"
 brew "watchexec"
 # Internet file retriever
 brew "wget"
-# Client for the Dropbox cloud storage service
-cask "dropbox"
 # English dictionary
 cask "eudic"
 # Expanded family of low-vision reading fonts with variable weights
@@ -94,20 +98,25 @@ cask "font-noto-serif-cjk-sc"
 cask "font-roboto-slab"
 # Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Password manager app
+cask "keepassxc"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Configuration application for the Ultimate Hacking Keyboard
 cask "uhk-agent"
-# Virtual audio cable for routing audio from one application to another
-cask "vb-cable"
 # Open-source code editor
 cask "visual-studio-code"
 # Collect, organise, cite, and share research sources
 cask "zotero"
 mas "Amphetamine", id: 937984704
+mas "Contacts Sync", id: 451691288
 mas "GarageBand", id: 682658836
 mas "Hidden Bar", id: 1452453066
 mas "iMovie", id: 408981434
 mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
+mas "Save to Raindrop.io", id: 1549370672
+mas "Save to Reader", id: 1640236961
+mas "Stylebot", id: 6821400927
+mas "uBlock Origin Lite", id: 6745342698
