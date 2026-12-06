@@ -476,9 +476,13 @@ function cmd_install() {
   fi
 
   # cargo
-  if [ -f ~/.local/share/mbx/bin/cargo ] && [ -f /usr/bin/cargo ]; then
-    ln -snf ~/.local/share/mbx/bin/cargo ~/bin/cargo
-    ln -snf ~/.local/share/mbx/bin/mbx-target ~/bin/mbx-target
+  local mbx_bin="$HOME/.local/share/mbx/bin"
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    mbx_bin="$HOME/Library/Application Support/mbx/bin"
+  fi
+  if [ -f "$mbx_bin/cargo" ] && [ -f /usr/bin/cargo ]; then
+    ln -snf "$mbx_bin/cargo" ~/bin/cargo
+    ln -snf "$mbx_bin/mbx-target" ~/bin/mbx-target
   fi
 
   # mise
