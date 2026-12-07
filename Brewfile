@@ -4,6 +4,8 @@ brew "bat"
 brew "btop"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
+# Binary installation for rust projects
+brew "cargo-binstall"
 # Fuzzy matcher that uses std{in,out} and a native GUI
 brew "choose-gui"
 # GNU File, Shell, and Text utilities
@@ -52,6 +54,8 @@ brew "neovim"
 brew "node"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
+# Tool for managing OCI containers and pods
+brew "podman"
 # Rsync for cloud storage
 brew "rclone"
 # Search tool like grep and The Silver Searcher
@@ -60,6 +64,8 @@ brew "ripgrep"
 brew "rlwrap"
 # Utility that provides fast incremental file transfer
 brew "rsync"
+# Rust toolchain installer
+brew "rustup"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Batch system to run tasks one after another
@@ -78,6 +84,12 @@ brew "uv"
 brew "watchexec"
 # Internet file retriever
 brew "wget"
+# Intelligent cloud storage platform
+cask "adrive"
+# Application uninstaller
+cask "appcleaner"
+# Terminal-based AI coding assistant
+cask "claude-code"
 # English dictionary
 cask "eudic"
 # Expanded family of low-vision reading fonts with variable weights
@@ -98,10 +110,16 @@ cask "font-noto-serif-cjk-sc"
 cask "font-roboto-slab"
 # Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Extensible coding agent for the terminal
+cask "grok-build"
 # Password manager app
 cask "keepassxc"
+# Music streaming platform
+cask "neteasemusic"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Browse, manage, inspect containers and images
+cask "podman-desktop"
 # Configuration application for the Ultimate Hacking Keyboard
 cask "uhk-agent"
 # Open-source code editor
@@ -110,9 +128,6 @@ cask "visual-studio-code"
 cask "zotero"
 mas "Amphetamine", id: 937984704
 mas "Contacts Sync", id: 451691288
-mas "GarageBand", id: 682658836
-mas "Hidden Bar", id: 1452453066
-mas "iMovie", id: 408981434
 mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
@@ -120,3 +135,19 @@ mas "Save to Raindrop.io", id: 1549370672
 mas "Save to Reader", id: 1640236961
 mas "Stylebot", id: 6821400927
 mas "uBlock Origin Lite", id: 6745342698
+vscode "anthropic.claude-code"
+vscode "catppuccin.catppuccin-vsc"
+vscode "catppuccin.catppuccin-vsc-icons"
+vscode "editorconfig.editorconfig"
+vscode "elijah-potter.harper"
+vscode "github.codespaces"
+vscode "github.vscode-pull-request-github"
+vscode "ms-vscode-remote.remote-ssh"
+vscode "ms-vscode-remote.remote-wsl"
+vscode "ms-vscode.powershell"
+vscode "rust-lang.rust-analyzer"
+vscode "tamasfe.even-better-toml"
+vscode "tekumara.typos-vscode"
+vscode "vscodevim.vim"
+vscode "zjffun.snippetsmanager"
+cargo "mbx"

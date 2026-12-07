@@ -4,7 +4,7 @@ set -e
 set -u
 [ -n "${DEBUG:-}" ] && set -x || true
 
-# brew bundle dump --force --file=Brewfile
+# env PATH="/opt/homebrew/opt/rustup/bin:$PATH" brew bundle dump --force --file=Brewfile
 brew bundle --file=Brewfile
 
 # GUI apps inherit launchd's PATH, not the one set in ~/.zshenv
