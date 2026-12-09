@@ -16,3 +16,31 @@ if ! sudo plutil -p /var/db/com.apple.xpc.launchd/config/*.plist 2>/dev/null | g
   echo "==> launchctl config user path (takes effect after reboot)"
   sudo launchctl config user path "$GUI_PATH"
 fi
+
+# GUI apps get SSH_AUTH_SOCK from launchd, which points at Apple's ssh-agent by default
+if gpgconf_bin="$(command -v gpgconf)"; then
+  ssh_sock_label="local.gpg-agent-ssh-sock"
+  ssh_sock_plist="$HOME/Library/LaunchAgents/$ssh_sock_label.plist"
+  mkdir -p "$(dirname "$ssh_sock_plist")"
+  cat >"$ssh_sock_plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>$ssh_sock_label</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>$gpgconf_bin --launch gpg-agent; /bin/launchctl setenv SSH_AUTH_SOCK "\$($gpgconf_bin --list-dirs agent-ssh-socket)"</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>
+EOF
+  echo "==> launchctl bootstrap $ssh_sock_label"
+  launchctl bootout "gui/$(id -u)/$ssh_sock_label" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$ssh_sock_plist"
+fi
