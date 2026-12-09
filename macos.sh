@@ -4,8 +4,21 @@ set -e
 set -u
 [ -n "${DEBUG:-}" ] && set -x || true
 
+install=1
+for arg in "$@"; do
+  case "$arg" in
+  --no-install) install=0 ;;
+  *)
+    echo "usage: $0 [--no-install]" >&2
+    exit 1
+    ;;
+  esac
+done
+
 # env PATH="/opt/homebrew/opt/rustup/bin:$PATH" brew bundle dump --force --file=Brewfile
-brew bundle --file=Brewfile
+if [ "$install" = 1 ]; then
+  brew bundle --file=Brewfile
+fi
 
 # GUI apps inherit launchd's PATH, not the one set in ~/.zshenv
 export GUI_PATH="$PATH"

@@ -37,7 +37,7 @@ cd ~/.dotfiles && ./arch.sh && ./manage.sh repos && ./manage.sh install
 ```
 
 - `debian.sh --apt [--brew]` installs the apt packages, and Homebrew ones with `--brew`. `setup.sh` runs it together with `manage.sh` in a fresh container or Codespace.
-- `macos.sh` installs `Brewfile`.
+- `macos.sh` installs `Brewfile` (skip with `--no-install`).
 - `wsl.sh` toggles the Windows host proxy and unlocks the GNOME keyring in WSL; see the comments at its top.
 - `cloud-init.yaml` creates the user on cloud VMs instead of the root step above.
 
