@@ -194,6 +194,9 @@ function prune_stale_links() {
     done
     find_relative_d repos/public/default | sed -e "s|^|1 $HOME/|"
     private find_relative_d repos/private/default | sed -e "s|^|1 $HOME/|"
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+      find_relative_d repos/public/MacOS | sed -e "s|^|1 $HOME/|"
+    fi
     echo "3 $HOME/.config"
     echo "3 $HOME/.local/share"
   } | while read -r depth dir; do
@@ -264,6 +267,8 @@ function cmd_install() {
   private find_relative repos/private/default | xargs -I % ln -snf "$DOTFILES_DIR/repos/private/default/%" "$HOME/%"
   if [[ "$OSTYPE" == "darwin"* ]]; then
     rsync -a -h repos/public/MacOS_cp/ ~/
+    find_relative_d repos/public/MacOS | xargs -I % mkdir -p "$HOME/%"
+    find_relative repos/public/MacOS | xargs -I % ln -snf "$DOTFILES_DIR/repos/public/MacOS/%" "$HOME/%"
   fi
 
   # editor
@@ -505,6 +510,9 @@ function cmd_install() {
 
 function cmd_uninstall() {
   find_relative repos/public/MacOS_cp | xargs -I % rm -f "$HOME/%"
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    find_relative repos/public/MacOS | xargs -I % rm -f "$HOME/%"
+  fi
   private find_relative repos/private/default | xargs -I % rm -f "$HOME/%"
   find_relative repos/public/default | xargs -I % rm -f "$HOME/%"
 
